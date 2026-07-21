@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ja" class="home-scroll">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="株式会社テザリウムは、不動産、建設、外国籍人材の住居・生活支援、店舗探し、アスリート支援を通じて、人と未来をつなぎます。">
+    <title>TETHERIUM | 株式会社テザリウム</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Noto+Serif+JP:wght@700&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=7">
+    <link rel="stylesheet" href="redesign.css?v=13">
+</head>
+<body class="home-page">
+<header class="navbar">
+    <div class="header-container">
+        <div class="logo">
+            <a href="index.html" aria-label="テザリウム ホーム">
+                <img src="images/logo_main1.png" alt="TETHERIUM" class="logo-img">
+            </a>
+        </div>
+
+        <nav aria-label="メインナビゲーション">
+            <ul class="nav-list">
+                <li><a href="company.html">会社概要</a></li>
+                <li><a href="#service">事業内容</a></li>
+                <li><a href="athlete.html">アスリート支援</a></li>
+                <li><a href="news.html">NEWS</a></li>
+                <li><a href="recruit.html" class="nav-recruit">採用情報</a></li>
+                <li><a href="contact.html">お問い合わせ</a></li>
+            </ul>
+        </nav>
+
+        <button class="menu-toggle" id="mobile-menu" aria-label="メニューを開く">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+    </div>
+</header>
+
+
+    <main>
+                <section class="hero" aria-label="テザリウムのメッセージ">
+                    <h1 class="visually-hidden">繋がりが生む、新しい価値のかたち。</h1>
+                    <div class="hero-visual">
+                        <video autoplay loop muted playsinline preload="metadata" aria-hidden="true">
+                            <source src="video20260502-480p.m4v" type="video/mp4">
+                            <source src="video20260502.mp4" type="video/mp4">
+                        </video>
+                    </div>
+                    <div class="hero-overlay"></div>
+                </section>
+
+                <section id="about" class="mission-section">
+                    <div class="container fade-in">
+                        <span class="mission-en">Our Mission</span>
+                        <h2 class="mission-jp">信頼を繋ぎ、未来を支える。</h2>
+                        <div class="mission-description">
+                            <p>
+                                あなたの人生ステージに寄り添い、生涯を通じて信頼されるパートナーであり続けます。<br>
+                                私たちは、一人ひとりの想いや歩みに共感し、
+                                その時々のライフステージに最適な価値を提供します。
+                            </p>
+                            <p class="mission-highlight">
+                                <span>変化の多い時代の中でも、常に寄り添い、支え、共に成長していく。</span>
+                                <strong>それが、私たちテザリウムの使命です。</strong>
+                            </p>
+                        </div>
+                    </div>
+                </section>
+
+        <section id="service" class="service-section bg-light">
+            <div class="container fade-in">
+                <span class="service-en">Service</span>
+                <h2 class="service-jp">事業内容</h2>
+
+                <div class="service-carousel" data-service-carousel aria-label="事業内容スライダー" aria-roledescription="carousel">
+                    <div class="service-carousel-viewport">
+                <div class="service-grid service-carousel-track">
+
+                    <a class="service-card service-card-link" href="real-estate.html">
+                        <div class="card-image"><img src="images/image1-optimized.jpg" alt="不動産売買・仲介のイメージ"></div>
+                        <div class="card-body">
+                            <h3>不動産売買・仲介</h3>
+                            <p>投資用物件から実需物件、店舗開発まで、お客様のライフステージに合わせた最適なご提案をいたします。</p>
+                        </div>
+                    </a>
+
+                    <a class="service-card service-card-link" href="sumou-live-japan.html">
+                        <div class="card-image"><img src="images/image2-optimized.jpg" alt="SUMOU Live JAPANのイメージ"></div>
+                        <div class="card-body">
+                            <h3>SUMOU Live JAPAN</h3>
+                            <p>外国籍人材・来日される方への住居確保・生活支援を一括対応。</p>
+                        </div>
+                    </a>
+
+                    <a class="service-card service-card-link" href="construction.html">
+                        <div class="card-image"><img src="images/image3-optimized.jpg" alt="建設事業のイメージ"></div>
+                        <div class="card-body">
+                            <h3>建設事業</h3>
+                            <p>確かな技術と経験で、安心・安全な住まいづくりを支え、未来の基盤を構築します。</p>
+                        </div>
+                    </a>
+
+                    <a class="service-card service-card-link" href="tenmusu.html">
+                        <div class="card-image"><img src="images/tenmusu-consultation.jpg" alt="店結の不動産相談イメージ" loading="lazy"></div>
+                        <div class="card-body">
+                            <h3>店結</h3>
+                            <p>依頼人と不動産屋をマッチング！店舗探しの第一歩を、信頼できる出会いから支えます。</p>
+                        </div>
+                    </a>
+
+                </div>
+                    </div>
+                    <div class="service-carousel-controls">
+                        <button type="button" class="service-carousel-arrow" data-carousel-prev aria-label="前の事業を見る">←</button>
+                        <div class="service-carousel-dots" data-carousel-dots aria-label="スライド位置"></div>
+                        <button type="button" class="service-carousel-arrow" data-carousel-next aria-label="次の事業を見る">→</button>
+                    </div>
+                    <p class="visually-hidden" data-carousel-status aria-live="polite"></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="athlete-home-section" aria-labelledby="athlete-home-title">
+            <div class="container athlete-home-inner">
+                <div class="athlete-home-image">
+                    <img src="images/IMG_7127-optimized.jpg" alt="競泳日本選手権の表彰式に立つ中尾駿一選手" loading="lazy">
+                </div>
+                <div class="athlete-home-content">
+                    <span class="section-eyebrow">TETHER ATHLETE</span>
+                    <h2 id="athlete-home-title">挑戦するアスリートと、<br>ともに未来へ。</h2>
+                    <p>テザリウムは、所属選手の挑戦と競技活動を支援しています。</p>
+                    <a href="athlete.html" class="btn-primary">テザアスリートを見る <span>→</span></a>
+                </div>
+            </div>
+        </section>
+
+        <section class="home-news-section" aria-labelledby="home-news-title">
+            <div class="container">
+                <div class="section-heading-center">
+                    <span class="section-eyebrow">NEWS</span>
+                    <h2 id="home-news-title">お知らせ</h2>
+                </div>
+                <ul class="home-news-list">
+                        <li>
+                            <a href="news-tenmusu.html" class="home-news-link">
+                                <time datetime="2026-06-28">2026.06.28</time>
+                                <span>店結とタイアップします！</span>
+                                <b aria-hidden="true">→</b>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="news-nakao.html" class="home-news-link">
+                                <time datetime="2026-06-07">2026.06.07</time>
+                                <span>競泳 日本選手権 中尾駿一選手 50m自由形 優勝！！</span>
+                                <b aria-hidden="true">→</b>
+                            </a>
+                        </li>
+                        <li>
+                            <a href="news-detail-01.html" class="home-news-link">
+                                <time datetime="2026-04-30">2026.04.30</time>
+                                <span>ウェブサイトをリニューアルいたしました。</span>
+                                <b aria-hidden="true">→</b>
+                            </a>
+                        </li>
+                </ul>
+                <div class="home-news-more">
+                    <a href="news.html" class="btn-primary">NEWS一覧を見る</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="recruit-cta-section">
+            <div class="container recruit-cta-inner">
+                <div>
+                    <span class="section-eyebrow">CAREERS</span>
+                    <h2>ともに、信頼の輪を<br>広げる仲間を募集しています。</h2>
+                    <p>テザリウムの仕事や募集要項は、採用ページでご覧いただけます。</p>
+                </div>
+                <a href="recruit.html" class="btn-primary">採用情報を見る <span>→</span></a>
+            </div>
+        </section>
+
+        <section class="home-contact-section" aria-labelledby="home-contact-title">
+            <div class="container home-contact-inner">
+                <div>
+                    <span class="section-eyebrow">CONTACT</span>
+                    <h2 id="home-contact-title">事業やサービスに関する<br>ご相談はこちらから。</h2>
+                    <p>お問い合わせ内容に合わせて、担当者よりご連絡いたします。</p>
+                </div>
+                <a href="contact.html" class="btn-primary">お問い合わせ <span>→</span></a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-info">
+                <div class="footer-logo">TETHERIUM</div>
+                <address class="footer-address">
+                    〒532-0011<br>
+                    大阪府大阪市淀川区西中島4-4-16<br>
+                    NLC新大阪6号館 7F
+                </address>
+            </div>
+
+                <div class="footer-nav">
+                    <ul>
+                        <li><a href="index.html">ホーム</a></li>
+                        <li><a href="company.html">会社概要</a></li>
+                        <li><a href="index.html#service">事業内容</a></li>
+                        <li><a href="athlete.html">アスリート支援</a></li>
+                        <li><a href="news.html">NEWS</a></li>
+                        <li><a href="recruit.html">採用情報</a></li>
+                        <li><a href="contact.html">お問い合わせ</a></li>
+                        <li><a href="privacy.html">プライバシーポリシー</a></li>
+                    </ul>
+                </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 TETHERIUM Co., Ltd. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js?v=11"></script>
+</body>
+</html>

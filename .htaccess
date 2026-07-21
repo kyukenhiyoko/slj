@@ -1,0 +1,8 @@
+RewriteEngine On
+
+# 拡張子なしの旧URLは、.html付きのURLへ統一する
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_URI} !\.[^/]+$
+RewriteCond %{DOCUMENT_ROOT}%{REQUEST_URI}.html -f
+RewriteRule ^(.+?)/?$ $1.html [R=301,L,NE]

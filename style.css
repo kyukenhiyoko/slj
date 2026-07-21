@@ -1,0 +1,889 @@
+/* =====================================================
+   1. 変数・基本設定
+   ===================================================== */
+:root {
+    --primary-color: #002B5B;    /* 濃紺 */
+    --accent-color: #F3A000;     /* オレンジ（旧ゴールド系から統一） */
+    --gold-sub: #B8944F;         /* 補助用ゴールド */
+    --text-color: #4A4A4A;
+    --bg-beige: #FDF5E6;         /* メイン背景色 */
+    --bg-white: #ffffff;
+    --bg-offwhite: #f8f9fa;
+    --transition: 0.3s ease;
+}
+
+html, body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-beige) !important;
+    color: var(--text-color);
+    font-family: 'Noto Sans JP', 'Montserrat', sans-serif;
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none !important;
+    color: inherit;
+    transition: var(--transition);
+}
+
+/* =====================================================
+   2. レイアウト（共通コンテナ）
+   ===================================================== */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 30px;
+}
+
+main {
+    margin-top: 80px; /* ヘッダー高さ分 */
+    padding-top: 20px;
+}
+
+/* =====================================================
+   3. ヘッダー・ナビゲーション（左右配置・固定版）
+   ===================================================== */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 90px;
+    background-color: #FDF5E6;
+    border-bottom: 1px solid #e0dbca;
+    z-index: 1000;
+    display: flex;
+    align-items: center; /* 縦方向の中央揃え */
+}
+
+.header-container {
+    display: flex !important; /* 強制的に横並び */
+    justify-content: space-between !important; /* 左端と右端に飛ばす */
+    align-items: center;
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 4%;
+}
+
+/* ロゴエリア（左端に固定） */
+.logo {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.logo a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: #333;
+}
+
+.logo-img {
+    height: 80px; /* サイズを微調整 */
+    width: auto;
+}
+
+/* PC用メニュー（右寄せ・横並び） */
+.nav-list {
+    display: flex !important; /* PCでは必ず横並び */
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 30px; /* 文字同士の間隔 */
+}
+
+.nav-list li {
+    margin: 0;
+}
+
+.nav-list li a {
+    font-size: 15px;
+    font-weight: 700;
+    color: #333;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* モバイル用三本線（PCでは非表示） */
+.menu-toggle {
+    display: none !important;
+}
+
+/* --- レスポンシブ (768px以下) --- */
+@media (max-width: 768px) {
+    .navbar {
+        height: 70px;
+    }
+
+    /* モバイル時は文字メニューを消す */
+    .nav-list {
+        display: none !important;
+    }
+
+
+.menu-toggle {
+        display: flex !important;
+        flex-direction: column;
+        justify-content: center; /* 中央寄せに変更 */
+        align-items: center;
+        width: 30px;
+        height: 30px; /* 正方形に近いほうが回転が綺麗です */
+        position: relative; /* 棒の基準点 */
+        z-index: 10001;
+        background: none;
+        border: none;
+        cursor: pointer;
+    }
+
+    .menu-toggle .bar {
+        position: absolute; /* 3本を一度同じ位置に重ねる */
+        width: 100%;
+        height: 2px;
+        background-color: var(--primary-color) !important;
+        transition: all 0.3s ease;
+    }
+
+    /* 1本目：少し上に配置 */
+    .menu-toggle .bar:nth-child(1) { transform: translateY(-8px); }
+    /* 2本目：中央（そのまま） */
+    .menu-toggle .bar:nth-child(2) { opacity: 1; }
+    /* 3本目：少し下に配置 */
+    .menu-toggle .bar:nth-child(3) { transform: translateY(8px); }
+
+    /* ×印になった時の動き */
+    .menu-toggle.open .bar:nth-child(1) {
+        transform: translateY(0) rotate(45deg); /* 中央に移動してから回転 */
+    }
+    .menu-toggle.open .bar:nth-child(2) {
+        opacity: 0; /* 真ん中の棒を消す */
+    }
+    .menu-toggle.open .bar:nth-child(3) {
+        transform: translateY(0) rotate(-45deg); /* 中央に移動してから回転 */
+    }
+
+
+    /* メニュー自体の重なり順を再確認 */
+    .nav-list.active {
+        display: flex !important;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background-color: #FDF5E6;
+        z-index: 9999; /* ボタンよりは下に設定 */
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 40px;
+    }
+}
+/* =====================================================
+   4. 見出し（ページ共通）
+   ===================================================== */
+.page-en, .mission-en, .service-en {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--accent-color);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    text-align: center;
+}
+
+.page-jp, .mission-jp, .service-jp {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 50px;
+    text-align: center;
+    line-height: 1.4;
+}
+
+/* =====================================================
+   5. セクション（Mission / Service / SLJ）
+   ===================================================== */
+.mission-section, .service-section, .section {
+    padding: 80px 0;
+    background-color: var(--bg-beige); /* 基本ベージュで統一 */
+    text-align: center;
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px; /* カード同士の間隔を少し広げて見やすく */
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.service-card {
+    background: var(--bg-white);
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    height: 100%; /* 高さを揃える[cite: 1] */
+}
+
+.service-card.is-link:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+}
+
+.card-image {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+}
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* =====================================================
+   6. ヒーローセクション
+   ===================================================== */
+.hero {
+    position: relative;
+    width: 100%;        /* 100vwではなく100%でOK（親が全幅の場合） */
+    height: 100vh;
+    min-height: 600px;
+    overflow: hidden;
+    background: #000;
+    margin-top: -80px;  /* ヘッダーの裏に潜り込ませる */
+}
+
+.hero-visual {
+    position: absolute;
+    inset: 0;
+    background: #000;
+    transform: scale(1.02);
+    overflow: hidden;
+}
+
+.hero-visual video {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.hero-visual img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(0, 20, 45, .78), rgba(0, 20, 45, .28) 65%, rgba(0, 20, 45, .08));
+    z-index: 1;
+}
+
+.nav-recruit {
+    color: var(--primary-color) !important;
+    border-bottom: 2px solid var(--accent-color);
+    padding-bottom: 4px;
+}
+
+.hero-swiper,
+.hero-swiper .swiper-wrapper,
+.hero-swiper .swiper-slide {
+    width: 100%;
+    height: 100%;
+}
+
+.hero-swiper .swiper-slide {
+    position: relative;
+    overflow: hidden;
+}
+
+/* ★動画を枠いっぱいに広げる */
+.hero-swiper video,
+.swiper-slide video,
+.hero video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 100%;
+    min-height: 100%;
+    display: block;
+    transform: translate(-50%, -50%);
+    object-fit: cover;  /* 隙間なく埋める */
+}
+
+.hero-content {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    text-align: center;
+    color: var(--bg-white) !important;
+    width: 90%;
+    padding: 0 16px;
+}
+.hero-content h1 {
+    font-size: clamp(24px, 5vw, 48px);
+    line-height: 1.45;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+.hero-kicker {
+    display: block;
+    margin-bottom: 22px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: clamp(11px, 1.4vw, 15px);
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+
+.hero-content p {
+    margin: 20px 0 32px;
+    font-size: clamp(14px, 2vw, 20px);
+}
+
+.hero-link {
+    display: inline-flex;
+    gap: 12px;
+    align-items: center;
+    color: #fff;
+    font-weight: 700;
+    border-bottom: 1px solid rgba(255,255,255,.7);
+    padding-bottom: 8px;
+}
+
+@media (max-width: 768px) {
+    .hero {
+        height: auto;
+        min-height: 0;
+        aspect-ratio: 16 / 10;
+        margin-top: -70px;
+        background: #000;
+    }
+
+    .hero-swiper,
+    .hero-swiper .swiper-wrapper,
+    .hero-swiper .swiper-slide {
+        height: 100%;
+    }
+
+    .hero-swiper video,
+    .swiper-slide video,
+    .hero video {
+        object-fit: contain;
+    }
+
+    .hero-content {
+        top: 62%;
+        width: min(94%, 420px);
+        padding: 0 20px;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(22px, 7vw, 34px);
+        line-height: 1.55;
+        text-shadow: 0 4px 18px rgba(0,0,0,0.7);
+    }
+
+    .hero-overlay { background: linear-gradient(180deg, rgba(0, 20, 45, .42), rgba(0, 20, 45, .8)); }
+
+    .recruit-cta-inner { flex-direction: column; align-items: flex-start; }
+    .recruit-cta-inner .btn-primary { width: 100%; text-align: center; box-sizing: border-box; }
+
+    .home-news-link { align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+    .home-news-link span:nth-child(2) { width: calc(100% - 132px); }
+}
+
+/* =====================================================
+   7. 会社概要・テーブル
+   ===================================================== */
+.company-table, table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 30px 0;
+}
+th, td {
+    padding: 25px 20px;
+    border-bottom: 1px solid #E0D6C8;
+    text-align: left;
+}
+th {
+    width: 25%;
+    color: var(--primary-color);
+    font-weight: 700;
+}
+
+/* =====================================================
+   8. フッター
+   ===================================================== */
+.footer {
+    background-color: var(--bg-beige); /* 背景色をベージュに */
+    padding: 60px 0 0;
+    border-top: 1px solid rgba(0,0,0,0.05); /* 境界線を薄く入れる */
+    color: var(--text-color);
+}
+
+/* フッターの中身を横並びにする */
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding-bottom: 40px;
+    flex-wrap: wrap; /* スマホで折り返せるように[cite: 1] */
+}
+
+/* 左側：会社情報[cite: 1] */
+.footer-logo {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: var(--primary-color);
+}
+
+.footer-address {
+    font-style: normal;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #666;
+}
+
+/* 右側：ナビゲーション[cite: 1] */
+.footer-nav ul {
+    list-style: none !important; /* ドットを強制的に消す[cite: 1] */
+    padding: 0 !important;
+    margin: 0;
+    display: grid; /* 2列に並べる[cite: 1] */
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 40px;
+}
+
+.footer-nav li a {
+    font-size: 14px;
+    text-decoration: none !important;
+    color: var(--text-color);
+    transition: color 0.3s;
+}
+
+.footer-nav li a:hover {
+    color: var(--accent-color);
+}
+
+.recruit-cta-section {
+    padding: 75px 0;
+    background: #f4ead8;
+    color: var(--primary-color);
+}
+
+.recruit-cta-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.section-eyebrow {
+    display: block;
+    color: var(--accent-color);
+    font-family: 'Montserrat', sans-serif;
+    font-size: .9rem;
+    font-weight: 700;
+    letter-spacing: .2em;
+    margin-bottom: 14px;
+}
+
+.recruit-cta-inner h2 {
+    margin: 0 0 16px;
+    font-size: clamp(24px, 3vw, 38px);
+    line-height: 1.5;
+}
+
+.recruit-cta-inner p { margin: 0; color: #6f6a62; }
+
+.recruit-cta-inner .btn-primary { flex-shrink: 0; background: var(--accent-color); color: #fff; }
+
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 15px 28px;
+    background: #71856b;
+    color: #fff;
+    border: 1px solid #71856b;
+    font-weight: 700;
+}
+
+.btn-primary:hover {
+    background: #536652;
+    border-color: #536652;
+    color: #fff;
+}
+
+.recruit-cta-inner .btn-primary { background: #71856b; color: #fff; border-color: #71856b; }
+
+.home-news-link {
+    display: flex;
+    align-items: center;
+    color: #333;
+}
+
+.home-news-link:hover { color: var(--accent-color); }
+
+.service-card-link { color: inherit; transition: transform .3s ease, box-shadow .3s ease; }
+.service-card-link:hover { transform: translateY(-6px); box-shadow: 0 12px 28px rgba(0,0,0,.1); }
+.service-card-link h3::after { content: ' →'; color: var(--accent-color); font-size: .9em; }
+
+.business-page { padding-top: 90px; }
+.business-page .section-eyebrow, .business-page .business-services .page-en { color: #71856b; }
+.business-hero { padding: 105px 0 115px; color: #fff; background: var(--primary-color); position: relative; overflow: hidden; }
+.business-hero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(0,43,91,.52), rgba(0,43,91,.12)); }
+.business-hero .container { position: relative; z-index: 1; }
+.business-hero-real { background-image: url('images/hero-architecture-optimized.jpg'); background-size: cover; background-position: center; }
+.business-hero-build { background-image: url('images/hero-construction-optimized.jpg'); background-size: cover; background-position: center; }
+.business-hero .page-en { color: #edf2e9; text-align: left; }
+.business-hero h1 { margin: 0; font-size: clamp(2.3rem, 4.6vw, 4rem); line-height: 1.35; }
+.business-intro { padding: 82px 0; background: #fdfaf4; }
+.business-intro-grid { display: grid; grid-template-columns: 1fr .9fr 1fr; gap: 38px; align-items: center; }
+.business-intro-image { min-height: 280px; overflow: hidden; }
+.business-intro-image img { width: 100%; height: 100%; min-height: 280px; display: block; object-fit: cover; }
+.business-intro h2 { color: var(--primary-color); font-size: clamp(1.8rem, 3vw, 2.7rem); line-height: 1.45; margin: 0; }
+.business-intro p { line-height: 1.9; margin: 0; color: #667166; font-weight: 700; }
+.business-services { padding: 82px 0; background: #fdfaf4; border-top: 1px solid #e7e1d5; }
+.business-service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; }
+.business-service-grid article { background: #fff; padding: 32px 30px; border-top: 3px solid #71856b; box-shadow: none; }
+.business-service-grid article > span { color: #71856b; font-family: 'Montserrat', sans-serif; font-size: 1.35rem; }
+.business-service-grid h3 { color: var(--primary-color); margin: 14px 0 0; font-size: 1.15rem; }
+.business-service-grid p { color: #666; line-height: 1.9; margin: 0; font-size: .95rem; }
+.business-process { padding: 82px 0 90px; background: #fdfaf4; text-align: center; color: var(--primary-color); border-top: 1px solid #e7e1d5; }
+.business-process .page-en { color: #71856b; }
+.business-process .mission-jp { color: var(--primary-color); margin-bottom: 38px; }
+.process-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; background: transparent; margin-bottom: 40px; }
+.process-grid > div { background: #fff; padding: 26px 20px; border: 1px solid #e7e1d5; }
+.process-grid b { color: #71856b; font-family: 'Montserrat', sans-serif; font-size: 1.35rem; }
+.process-grid h3 { margin: 12px 0 8px; }
+.process-grid p { color: #667166; margin: 0; font-size: .9rem; }
+.business-process .btn-primary { display: inline-flex; gap: 16px; align-items: center; }
+
+@media (max-width: 768px) {
+    .business-page { padding-top: 70px; }
+    .business-hero { padding: 75px 0 80px; }
+    .business-intro { padding: 65px 0; }
+    .business-intro-grid, .business-service-grid, .process-grid { grid-template-columns: 1fr; gap: 24px; }
+    .process-grid { background: transparent; gap: 1px; }
+    .process-grid > div { padding: 24px 20px; }
+    .business-services, .business-process { padding: 65px 0; }
+}
+
+.recruit-page, .news-page { padding-top: 120px; }
+.recruit-hero-block { text-align: center; padding: 50px 30px 110px; }
+.recruit-hero-block .mission-jp { margin-bottom: 24px; font-size: clamp(2rem, 4vw, 3.2rem); }
+.recruit-hero-block p { margin-bottom: 36px; line-height: 2; }
+.recruit-main-cta { display: inline-flex; gap: 18px; align-items: center; }
+.recruit-message { padding: 85px 0; background: #fff; }
+.recruit-message-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.recruit-message h2 { color: var(--primary-color); font-size: clamp(1.7rem, 3vw, 2.5rem); line-height: 1.55; margin: 0; }
+.recruit-message-grid p { line-height: 2; margin: 0; }
+.recruit-detail-section { padding: 90px 0; }
+.recruit-detail-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.recruit-detail-card { padding: 32px; background: #fff; border-top: 4px solid var(--accent-color); box-shadow: 0 4px 16px rgba(0,0,0,.05); }
+.recruit-detail-card span { color: var(--accent-color); font-family: 'Montserrat', sans-serif; font-size: 1.4rem; }
+.recruit-detail-card h3 { color: var(--primary-color); margin: 16px 0 10px; }
+.recruit-detail-card p { margin: 0; color: #666; font-size: .95rem; }
+.news-container { max-width: 900px; }
+.news-lead { color: #666; margin-top: -25px; }
+.news-archive { margin-top: 65px; background: #fff; border-top: 2px solid var(--primary-color); }
+.news-archive-item { display: grid; grid-template-columns: 150px 1fr 30px; gap: 20px; padding: 26px 28px; border-bottom: 1px solid #e6e0d6; align-items: center; }
+.news-archive-item time { color: #888; font-size: .9rem; }
+.news-archive-item b { color: var(--accent-color); font-size: 1.25rem; text-align: right; }
+.news-archive-item:hover { background: #fffaf1; }
+
+/* NEWS詳細 */
+.news-detail-page { padding: 145px 0 110px; }
+.news-detail-container { max-width: 900px; }
+.news-detail-container > .page-en { display: block; margin-bottom: 24px; }
+.news-detail-header { padding: 0 0 38px; border-bottom: 2px solid var(--primary-color); }
+.news-detail-header time { color: var(--accent-color); font-family: 'Montserrat', sans-serif; font-size: .92rem; font-weight: 700; letter-spacing: .08em; }
+.news-detail-header h1 { margin: 16px 0 0; color: var(--primary-color); font-size: clamp(1.75rem, 3.2vw, 3rem); line-height: 1.5; letter-spacing: -.02em; }
+.news-detail-photo { margin: 42px 0 0; }
+.news-detail-photo img { display: block; width: 100%; height: auto; }
+.news-detail-photo figcaption { margin-top: 10px; color: #888; font-size: .82rem; text-align: right; }
+.news-detail-content { padding: 48px 0 26px; color: var(--text-color); font-size: 1rem; line-height: 2.1; }
+.news-detail-content p { margin: 0 0 28px; }
+.news-detail-back { margin: 42px 0 0; }
+.news-detail-back a { display: inline-block; padding: 13px 0; color: var(--primary-color); border-bottom: 1px solid var(--accent-color); font-weight: 700; }
+.news-detail-back a:hover { color: var(--accent-color); }
+
+@media (max-width: 768px) {
+    .recruit-page, .news-page { padding-top: 85px; }
+    .recruit-hero-block { padding: 40px 20px 75px; }
+    .recruit-message-grid, .recruit-detail-grid { grid-template-columns: 1fr; gap: 28px; }
+    .recruit-message, .recruit-detail-section { padding: 65px 0; }
+    .news-archive-item { grid-template-columns: 1fr 24px; gap: 8px; padding: 22px 18px; }
+    .news-archive-item time { grid-column: 1 / -1; }
+    .news-archive-item span { line-height: 1.6; }
+    .news-detail-page { padding: 110px 0 74px; }
+    .news-detail-header { padding-bottom: 28px; }
+    .news-detail-header h1 { font-size: clamp(1.55rem, 6.2vw, 2.1rem); line-height: 1.55; }
+    .news-detail-content { padding-top: 34px; line-height: 2; }
+}
+
+/* 最下部：コピーライト[cite: 1] */
+.footer-bottom {
+    padding: 20px 0;
+    text-align: center;
+    font-size: 12px;
+    color: #999;
+    border-top: 1px solid rgba(0,0,0,0.05);
+}
+
+/* スマホ用：縦に並べて中央寄せにする[cite: 1] */
+@media (max-width: 768px) {
+    .footer-content {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .footer-nav ul {
+        grid-template-columns: 1fr; /* スマホでは1列[cite: 1] */
+        gap: 15px;
+        margin-top: 30px;
+    }
+}
+/* =====================================================
+   9. レスポンシブ
+   ===================================================== */
+@media (max-width: 900px) {
+    /* 事業内容のカードを縦1列にする[cite: 1] */
+    .service-grid {
+        grid-template-columns: 1fr !important; /* 1列に強制[cite: 1] */
+        gap: 20px;
+        padding: 0 20px; /* 左右に少し余白を作る[cite: 1] */
+    }
+
+    .service-card {
+        max-width: 500px; /* スマホで横に広がりすぎないように制限[cite: 1] */
+        margin: 0 auto;  /* 中央に寄せる[cite: 1] */
+    }
+}
+
+/* ==========================================================================
+   サブページ共通スタイル（お知らせ・お問い合わせ用）
+   ========================================================================== */
+/* --- サブページ全体のレイアウト調整 --- */
+.subpage-main {
+    background-color: #FDF5E6 !important;
+    padding: 100px 0;
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* 中身を中央に寄せる */
+}
+
+/* フォームを包むコンテナの幅を指定して中央へ */
+.contact-container {
+    width: 100%;
+    max-width: 600px; /* フォームが広がりすぎないように制限 */
+    margin: 0 auto;
+    text-align: center; /* テキスト（見出しや説明文）を中央へ */
+}
+
+/* 入力欄のラベルとフォーム部品を左揃えに戻す（読みやすさのため） */
+.form-group {
+    text-align: left;
+    margin-bottom: 25px;
+}
+
+/* 入力欄の幅をコンテナいっぱいに広げる */
+.form-control {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #e0dbca;
+    border-radius: 4px;
+    box-sizing: border-box; /* paddingを含めた幅計算 */
+}
+
+body.menu-open { overflow: hidden; }
+
+.athlete-home-section { padding: 100px 0; background: #fff; }
+.athlete-home-inner { display: grid; grid-template-columns: 1.05fr .95fr; gap: 64px; align-items: center; }
+.athlete-home-image { overflow: hidden; }
+.athlete-home-image img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.athlete-home-content h2 { margin: 12px 0 24px; color: var(--primary-color); font-size: clamp(2rem, 3.4vw, 3.4rem); line-height: 1.5; }
+.athlete-home-content p { line-height: 2; }
+.athlete-home-name { color: var(--primary-color); font-weight: 700; }
+.athlete-home-content .btn-primary { display: inline-flex; align-items: center; gap: 22px; margin-top: 24px; }
+
+.form-label { display: block; margin-bottom: 8px; font-weight: 700; }
+.required-badge { margin-left: 8px; color: #a33; font-size: .78rem; }
+.form-control { font: inherit; background: #fff; }
+.form-consent { display: flex; align-items: flex-start; gap: 10px; margin-top: 12px; text-align: left; }
+.form-consent input { margin-top: 6px; }
+.form-consent a { color: var(--primary-color); border-bottom: 1px solid var(--accent-color); }
+
+.athlete-body { background: #f7f3eb !important; }
+.athlete-page { margin-top: 90px; padding-top: 0; }
+.athlete-kicker { display: block; color: var(--accent-color); font-family: 'Montserrat', sans-serif; font-size: .82rem; font-weight: 700; letter-spacing: .2em; }
+.athlete-hero { position: relative; display: flex; min-height: calc(100svh - 90px); padding: 0; align-items: flex-end; overflow: hidden; color: #fff; background: var(--primary-color); }
+.athlete-hero-bg, .athlete-hero-shade { position: absolute; inset: 0; width: 100%; height: 100%; }
+.athlete-hero-bg { object-fit: cover; object-position: center; }
+.athlete-hero-shade { background: linear-gradient(180deg, rgba(0,43,91,.04) 28%, rgba(0,43,91,.42) 65%, rgba(0,43,91,.88) 100%), linear-gradient(90deg, rgba(0,43,91,.5), transparent 58%); }
+.athlete-hero-inner { position: relative; z-index: 1; width: 100%; padding-bottom: clamp(62px, 8vh, 92px); }
+.athlete-hero h1 { max-width: 720px; margin: 18px 0 0; color: #fff; font-size: clamp(2.8rem, 5vw, 5.3rem); line-height: 1.35; letter-spacing: -.04em; text-shadow: 0 3px 20px rgba(0,31,66,.38); }
+.athlete-section { padding: 110px 0; }
+.athlete-section:nth-of-type(odd) { background: #fff; }
+.athlete-section h2, .athlete-contact-section h2 { margin: 12px 0 45px; color: var(--primary-color); font-size: clamp(2rem, 3.5vw, 3.5rem); line-height: 1.45; }
+.athlete-narrow { max-width: 900px; }
+.athlete-coming-soon { padding: 64px 30px; border: 1px solid #ded6c8; background: #faf8f3; text-align: center; }
+.athlete-coming-soon span, .athlete-gallery-placeholder span { color: var(--accent-color); font-family: 'Montserrat', sans-serif; font-weight: 700; letter-spacing: .18em; }
+.athlete-coming-soon p, .athlete-gallery-placeholder p { margin: 18px 0 0; color: #6d685f; }
+.athlete-section-heading { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 45px; }
+.athlete-section-heading h2 { margin-bottom: 0; }
+.athlete-section-heading > p { color: #777; }
+.athlete-profile-card { display: grid; grid-template-columns: .8fr 1.2fr; background: #fff; box-shadow: 0 18px 50px rgba(0,43,91,.09); }
+.athlete-profile-photo img { display: block; width: 100%; height: 100%; min-height: 520px; object-fit: cover; }
+.athlete-profile-content { padding: 54px; }
+.athlete-sport { color: var(--accent-color); font-family: 'Montserrat', sans-serif; font-size: .78rem; font-weight: 700; letter-spacing: .18em; }
+.athlete-profile-content h3 { margin: 12px 0 38px; color: var(--primary-color); font-size: clamp(1.9rem, 3vw, 3rem); }
+.athlete-profile-content h3 small { display: block; margin-top: 7px; font-family: 'Montserrat', sans-serif; font-size: .72rem; letter-spacing: .1em; }
+.athlete-placeholder-grid { display: grid; gap: 0; border-top: 1px solid #e2ddd3; }
+.athlete-placeholder-grid > div { padding: 22px 0; border-bottom: 1px solid #e2ddd3; }
+.athlete-placeholder-grid h4, .athlete-placeholder-grid p { margin: 0; }
+.athlete-placeholder-grid p { margin-top: 6px; color: #777; }
+.athlete-profile-photo img { object-position: center top; }
+.athlete-profile-data { margin: 0; border-top: 1px solid #e2ddd3; }
+.athlete-profile-data > div { display: grid; grid-template-columns: 130px 1fr; gap: 18px; padding: 15px 0; border-bottom: 1px solid #e2ddd3; }
+.athlete-profile-data dt { color: #777; font-size: .82rem; font-weight: 700; }
+.athlete-profile-data dd { margin: 0; color: var(--primary-color); font-weight: 700; }
+.athlete-comment { margin: 30px 0 0; padding: 22px 0 22px 24px; border-left: 4px solid var(--accent-color); }
+.athlete-comment span { color: var(--accent-color); font-family: 'Montserrat', sans-serif; font-size: .7rem; font-weight: 700; letter-spacing: .14em; }
+.athlete-comment p { margin: 10px 0 0; color: var(--primary-color); font-size: clamp(1.25rem, 2vw, 1.7rem); font-weight: 700; }
+.athlete-two-column { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.athlete-info-panel { min-height: 190px; padding: 36px; background: #fff; border-top: 4px solid var(--accent-color); }
+.athlete-info-panel > span { color: var(--accent-color); font-size: .82rem; font-weight: 700; }
+.athlete-info-panel h3 { margin: 12px 0 20px; color: var(--primary-color); }
+.athlete-info-panel p { color: #777; }
+.athlete-gallery-placeholder { min-height: 300px; display: flex; flex-direction: column; justify-content: center; align-items: center; border: 1px dashed #cfc5b6; background: linear-gradient(135deg, #f7f3eb, #fff); text-align: center; }
+.athlete-instagram-placeholder { background: #fff; }
+.athlete-contact-section { padding: 100px 0; background: var(--primary-color); color: #fff; }
+.athlete-contact-section h2 { margin-bottom: 20px; color: #fff; }
+.athlete-contact-inner { display: flex; justify-content: space-between; gap: 50px; align-items: center; }
+.athlete-contact-inner p { color: rgba(255,255,255,.78); }
+.athlete-contact-inner .btn-primary { flex-shrink: 0; display: inline-flex; gap: 20px; align-items: center; }
+
+.athlete-competition-section { background: #fff; }
+.athlete-results-heading { align-items: flex-end; }
+.athlete-career-list { border-top: 1px solid #d9d3c9; }
+.athlete-career-list section { display: grid; grid-template-columns: 150px 1fr; gap: 46px; padding: 36px 18px; border-bottom: 1px solid #d9d3c9; }
+.athlete-career-list section > h3 { margin: 0; color: var(--accent-color); font-family: 'Montserrat', sans-serif; font-size: 1.55rem; letter-spacing: .04em; }
+.athlete-career-list section > div { display: grid; gap: 18px; }
+.athlete-career-list p { display: grid; grid-template-columns: minmax(260px, .9fr) minmax(260px, 1.1fr); gap: 34px; margin: 0; line-height: 1.75; }
+.athlete-career-list b { color: var(--primary-color); font-size: .96rem; }
+.athlete-career-list span { color: #666; font-size: .92rem; }
+.athlete-records { margin-top: 100px; }
+.athlete-records-heading { position: relative; margin-bottom: 34px; }
+.athlete-records-heading h3 { margin: 10px 0 0; color: var(--primary-color); font-size: clamp(1.8rem, 3vw, 2.8rem); }
+.athlete-records-heading > p { position: absolute; right: 0; bottom: 4px; margin: 0; color: #777; font-size: .78rem; }
+.athlete-records-grid { border-top: 1px solid #d9d3c9; }
+.athlete-records-grid article { display: grid; grid-template-columns: 150px 1fr; gap: 46px; padding: 34px 18px; border-bottom: 1px solid #d9d3c9; }
+.athlete-records-grid h4 { margin: 0; color: var(--primary-color); font-size: 1rem; line-height: 1.6; }
+.athlete-records-grid h4 small { display: block; margin: 4px 0 0; color: var(--accent-color); font-family: 'Montserrat', sans-serif; font-size: .72rem; letter-spacing: .08em; }
+.athlete-records-grid ul { display: grid; grid-template-columns: repeat(3, minmax(150px, 1fr)); gap: 14px 32px; margin: 0; padding: 0; list-style: none; }
+.athlete-records-grid li { display: flex; justify-content: space-between; gap: 20px; color: #666; font-size: .88rem; }
+.athlete-records-grid b { color: var(--primary-color); font-family: 'Montserrat', sans-serif; }
+
+@media (max-width: 768px) {
+    .athlete-home-section { padding: 70px 0; }
+    .athlete-home-inner, .athlete-profile-card, .athlete-two-column { grid-template-columns: 1fr; }
+    .athlete-home-inner { gap: 34px; }
+    .athlete-home-content h2 br { display: none; }
+    .athlete-page { margin-top: 70px; }
+    .athlete-hero { min-height: calc(100svh - 70px); padding: 0; }
+    .athlete-hero-bg { object-position: 58% center; }
+    .athlete-hero-inner { padding-bottom: 48px; }
+    .athlete-hero h1 { font-size: clamp(2.4rem, 12vw, 3.6rem); }
+    .athlete-section { padding: 72px 0; }
+    .athlete-section-heading { display: block; }
+    .athlete-section-heading > p { margin-top: 12px; }
+    .athlete-profile-photo img { min-height: 0; aspect-ratio: 4 / 3; }
+    .athlete-profile-content { padding: 32px 24px; }
+    .athlete-profile-data > div { grid-template-columns: 105px 1fr; gap: 12px; }
+    .athlete-career-list section { grid-template-columns: 1fr; gap: 16px; padding: 28px 8px; }
+    .athlete-career-list section > h3 { font-size: 1.35rem; }
+    .athlete-career-list p { grid-template-columns: 1fr; gap: 4px; }
+    .athlete-records { margin-top: 72px; }
+    .athlete-records-heading > p { position: static; margin-top: 10px; }
+    .athlete-records-grid article { grid-template-columns: 1fr; gap: 18px; padding: 28px 8px; }
+    .athlete-records-grid ul { grid-template-columns: 1fr; gap: 10px; }
+    .athlete-contact-inner { display: block; }
+    .athlete-contact-inner .btn-primary { margin-top: 25px; }
+    .contact-container { width: auto; margin: 0 20px; }
+}
+
+/* Business detail pages: photo-led editorial layout */
+body.business-body { background: var(--bg-beige); }
+body.business-body .navbar { height: 90px; background: var(--bg-beige); border-bottom: 1px solid #e0dbca; }
+body.business-body .logo-img { filter: none; height: 80px; }
+body.business-body .nav-list li a { color: var(--text-color); }
+body.business-body .nav-list li a:hover, body.business-body .nav-recruit { color: var(--accent-color) !important; }
+body.business-body main { margin-top: 90px; padding-top: 0; }
+body.business-body .footer { background: var(--bg-beige); color: var(--text-color); border-top: 1px solid #e0dbca; }
+body.business-body .footer-logo, body.business-body .footer-address, body.business-body .footer-nav li a { color: var(--text-color); }
+
+.business-hero-tenmusu { background-image: url('images/tenmusu-hero.jpg'); background-size: cover; background-position: center; }
+
+.business-page { display: block !important; min-height: 0 !important; padding: 0 !important; background: var(--bg-beige) !important; }
+.business-hero { min-height: calc(100svh - 90px); padding: 0; display: flex; align-items: flex-end; background-color: var(--primary-color); }
+.business-hero::after { background: linear-gradient(90deg, rgba(0,43,91,.70), rgba(0,43,91,.16) 76%); }
+.business-hero-content { width: 100%; padding-bottom: 84px; }
+.business-kicker { margin: 0 0 20px; color: var(--accent-color); font-family: 'Montserrat', sans-serif; font-size: .82rem; font-weight: 700; letter-spacing: .2em; }
+.business-kicker-dark { color: var(--accent-color); }
+.business-hero h1 { max-width: 760px; margin: 0; color: #fff; font-size: clamp(2.2rem, 4.2vw, 4.2rem); font-weight: 700; letter-spacing: -.025em; line-height: 1.45; }
+.business-scroll { display: inline-flex; align-items: center; gap: 14px; margin-top: 48px; padding-bottom: 8px; color: #fff; border-bottom: 1px solid rgba(255,255,255,.65); font-size: .74rem; font-weight: 700; letter-spacing: .16em; }
+.business-scroll span { color: var(--accent-color); font-size: 1rem; }
+
+.business-statement { padding: 130px 0; background: var(--bg-white); }
+.business-statement h2, .business-section-head h2, .business-cta h2 { margin: 0; color: var(--primary-color); font-size: clamp(1.9rem, 3.2vw, 3.5rem); letter-spacing: -.025em; line-height: 1.45; }
+.business-statement-body { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(260px, .65fr); gap: 56px; align-items: end; margin-top: 62px; }
+.business-statement-body img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.business-statement-body p { margin: 0 0 8px; color: var(--text-color); font-size: 1rem; line-height: 2; }
+
+.business-services { padding: 126px 0; background: var(--bg-offwhite); border-top: 0; }
+.business-section-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; margin-bottom: 52px; }
+.business-section-head .business-kicker { margin-bottom: 0; }
+.business-section-head h2 { font-size: clamp(2rem, 3.6vw, 3.6rem); }
+.business-service-list { border-top: 1px solid #e0dbca; }
+.business-service-list article { display: grid; grid-template-columns: 110px 1fr 42px; align-items: center; gap: 20px; min-height: 106px; border: 0; border-bottom: 1px solid #e0dbca; padding: 0; background: transparent; box-shadow: none; }
+.business-service-list article > span { color: var(--accent-color); font-family: 'Montserrat', sans-serif; font-size: .95rem; }
+.business-service-list h3 { margin: 0; color: var(--primary-color); font-size: clamp(1.2rem, 2vw, 1.7rem); }
+.business-service-list article > b { color: var(--accent-color); font-size: 1.3rem; text-align: right; }
+
+.business-cta { padding: 124px 0; background: var(--primary-color); }
+.business-cta h2 { color: #fff; max-width: 720px; }
+.business-cta-link { display: inline-flex; align-items: center; gap: 24px; margin-top: 48px; padding: 17px 0; color: #fff; border-bottom: 1px solid var(--accent-color); font-weight: 700; }
+.business-cta-link span { color: var(--accent-color); font-size: 1.25rem; }
+
+@media (max-width: 768px) {
+    body.business-body .navbar { height: 70px; }
+    body.business-body .logo-img { height: 58px; }
+    body.business-body main { margin-top: 70px; }
+    .business-hero { min-height: calc(100svh - 70px); }
+    .business-hero-content { padding-bottom: 52px; }
+    .business-hero h1 { max-width: 100%; font-size: clamp(2rem, 8.5vw, 3.1rem); line-height: 1.5; }
+    .business-statement, .business-services, .business-cta { padding: 76px 0; }
+    .business-statement-body { grid-template-columns: 1fr; gap: 26px; margin-top: 38px; }
+    .business-statement-body img { aspect-ratio: 4 / 3; }
+    .business-section-head { display: block; margin-bottom: 30px; }
+    .business-section-head .business-kicker { margin-bottom: 15px; }
+    .business-service-list article { grid-template-columns: 48px 1fr 24px; min-height: 88px; gap: 12px; }
+}

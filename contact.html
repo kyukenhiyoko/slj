@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="株式会社テザリウムへのお問い合わせ。建設・不動産、SUMOU Live JAPAN、生活SIM、テザアスリートなどのご相談を受け付けています。">
+    <title>お問い合わせ | 株式会社テザリウム</title>
+    <link rel="stylesheet" href="style.css?v=7">
+    <link rel="stylesheet" href="redesign.css?v=12">
+</head>
+<body>
+        <header class="navbar">
+            <div class="header-container">
+                <!-- 1. ロゴエリア -->
+                <div class="logo">
+                    <a href="index.html">
+                        <img src="images/logo_main1.png" alt="" class="logo-img">
+                    </a>
+                </div>
+
+                <!-- 2. ナビゲーション（PCで右寄せになる要素） -->
+                <nav>
+                    <ul class="nav-list">
+                        <li><a href="company.html">会社概要</a></li>
+                        <li><a href="index.html#service">事業内容</a></li>
+                        <li><a href="athlete.html">アスリート支援</a></li>
+                        <li><a href="news.html">NEWS</a></li>
+                        <li><a href="recruit.html" class="nav-recruit">採用情報</a></li>
+                        <li><a href="contact.html">お問い合わせ</a></li>
+                    </ul>
+                </nav>
+
+                <!-- 3. モバイル用三本線（PCでは消える） -->
+                <button class="menu-toggle" id="mobile-menu">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </div>
+        </header>
+
+            <main class="subpage-main">
+                <div class="contact-container">
+                    
+                    <!-- 見出し：これまでの共通クラスを使用 -->
+                    <div class="section-header-center">
+                        <span class="subtitle">CONTACT</span>
+                        <h1 class="main-title">お問い合わせ</h1>
+                    </div>
+
+                    <p style="margin-bottom: 40px; color: #666;">サービスに関するご質問など、お気軽にお問い合わせください。</p>
+
+                    <form action="mail.php" method="post">
+                        <div class="form-group">
+                            <label class="form-label" for="category">お問い合わせ種別 <span class="required-badge">必須</span></label>
+                            <select id="category" name="category" class="form-control" required>
+                                <option value="">選択してください</option>
+                                <option value="建設・不動産">建設・不動産</option>
+                                <option value="SUMOU Live JAPAN">SUMOU Live JAPAN</option>
+                                <option value="生活SIM・生活サポート">生活SIM・生活サポート</option>
+                                <option value="店結">店結</option>
+                                <option value="テザアスリート">テザアスリート</option>
+                                <option value="採用">採用</option>
+                                <option value="その他">その他</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="name">お名前 <span class="required-badge">必須</span></label>
+                            <input type="text" id="name" name="name" class="form-control" placeholder="例：鈴木 太郎" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="email">メールアドレス <span class="required-badge">必須</span></label>
+                            <input type="email" id="email" name="email" class="form-control" placeholder="example@tetherium.co.jp" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="message">お問い合わせ内容 <span class="required-badge">必須</span></label>
+                            <textarea id="message" name="message" class="form-control" rows="6" placeholder="こちらにご記入ください" required></textarea>
+                        </div>
+
+                        <div class="form-consent">
+                            <input type="checkbox" id="privacy-consent" name="privacy_consent" value="同意する" required>
+                            <label for="privacy-consent"><a href="privacy.html" target="_blank" rel="noopener noreferrer">プライバシーポリシー</a>に同意する</label>
+                        </div>
+
+                        <div style="margin-top: 40px;">
+                            <button type="submit" class="btn-primary" data-analytics="contact-submit">送信する</button>
+                        </div>
+                    </form>
+                    
+                </div>
+            </main>
+    <footer class="footer">
+        <div class="container footer-content">
+            <div class="footer-info"><div class="footer-logo">TETHERIUM</div><address class="footer-address">〒532-0011<br>大阪府大阪市淀川区西中島4-4-16<br>NLC新大阪6号館 7F</address></div>
+            <div class="footer-nav"><ul><li><a href="index.html">ホーム</a></li><li><a href="company.html">会社概要</a></li><li><a href="index.html#service">事業内容</a></li><li><a href="athlete.html">アスリート支援</a></li><li><a href="news.html">NEWS</a></li><li><a href="recruit.html">採用情報</a></li><li><a href="contact.html">お問い合わせ</a></li><li><a href="privacy.html">プライバシーポリシー</a></li></ul></div>
+        </div>
+        <div class="footer-bottom"><div class="container"><p>&copy; 2026 TETHERIUM Co., Ltd. All Rights Reserved.</p></div></div>
+    </footer>
+
+    <script src="script.js?v=11"></script>
+</body>
+</html>
