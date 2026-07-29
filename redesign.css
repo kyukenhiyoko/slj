@@ -687,6 +687,166 @@ main {
     border-top: 1px solid rgba(255, 255, 255, 0.12);
 }
 
+/* Legal pages */
+.legal-page {
+    padding-top: 0;
+    color: var(--brand-navy);
+    background: #f7f8fa;
+}
+
+.legal-hero {
+    padding: clamp(72px, 9vw, 120px) 0 clamp(44px, 6vw, 72px);
+    background: var(--brand-white);
+    border-bottom: 1px solid var(--brand-line);
+}
+
+.legal-hero .mission-jp {
+    max-width: 1000px;
+    margin-top: 12px;
+    font-size: clamp(2rem, 4.7vw, 4.3rem);
+    line-height: 1.28;
+    overflow-wrap: anywhere;
+}
+
+.legal-document {
+    max-width: 920px;
+    padding-top: clamp(52px, 7vw, 88px);
+    padding-bottom: clamp(72px, 9vw, 120px);
+    font-size: 1rem;
+    line-height: 2;
+}
+
+.legal-document > p:first-child {
+    margin-top: 0;
+    font-size: 1.05rem;
+}
+
+.legal-document a {
+    color: #0067b1;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+}
+
+.legal-section {
+    margin-top: clamp(40px, 6vw, 64px);
+}
+
+.legal-section h2 {
+    margin: 0 0 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--brand-line);
+    font-size: clamp(1.25rem, 2.4vw, 1.65rem);
+    line-height: 1.55;
+}
+
+.legal-section h3 {
+    margin: 28px 0 8px;
+    font-size: 1.08rem;
+    line-height: 1.65;
+}
+
+.legal-section p,
+.legal-section ol,
+.legal-section ul {
+    margin: 12px 0 0;
+}
+
+.legal-section ol,
+.legal-section ul {
+    padding-left: 1.5em;
+}
+
+.legal-section li + li {
+    margin-top: 8px;
+}
+
+.legal-section address {
+    font-style: normal;
+}
+
+.legal-data {
+    margin: 0;
+    border-top: 1px solid var(--brand-line);
+}
+
+.legal-data > div {
+    display: grid;
+    grid-template-columns: minmax(150px, 28%) 1fr;
+    border-bottom: 1px solid var(--brand-line);
+}
+
+.legal-data dt,
+.legal-data dd {
+    margin: 0;
+    padding: 18px 20px;
+}
+
+.legal-data dt {
+    font-weight: 700;
+    background: #eef2f5;
+}
+
+.legal-date {
+    margin-top: 64px;
+    text-align: right;
+}
+
+@media (max-width: 640px) {
+    .legal-hero {
+        padding-top: 52px;
+        padding-bottom: 36px;
+    }
+
+    .legal-hero .mission-jp {
+        font-size: clamp(1.75rem, 8.5vw, 2.35rem);
+        word-break: normal;
+        line-break: strict;
+    }
+
+    .legal-document {
+        padding-top: 40px;
+        padding-bottom: 72px;
+        font-size: 0.94rem;
+        line-height: 1.9;
+        overflow-wrap: anywhere;
+    }
+
+    .legal-document > p:first-child {
+        font-size: 0.98rem;
+    }
+
+    .legal-section {
+        margin-top: 38px;
+    }
+
+    .legal-section h2 {
+        font-size: 1.2rem;
+    }
+
+    .legal-section ol,
+    .legal-section ul {
+        padding-left: 1.25em;
+    }
+
+    .legal-data > div {
+        display: block;
+    }
+
+    .legal-data dt,
+    .legal-data dd {
+        padding: 13px 14px;
+    }
+
+    .legal-data dd {
+        overflow-wrap: anywhere;
+    }
+
+    .legal-date {
+        margin-top: 48px;
+        text-align: left;
+    }
+}
+
 /* Subpages */
 .subpage-main,
 .section,
