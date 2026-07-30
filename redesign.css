@@ -702,8 +702,9 @@ main {
 
 .legal-hero .mission-jp {
     max-width: 1000px;
-    margin-top: 12px;
+    margin: 12px auto 0;
     line-height: 1.28;
+    text-align: center;
     white-space: nowrap;
 }
 
