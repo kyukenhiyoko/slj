@@ -703,9 +703,21 @@ main {
 .legal-hero .mission-jp {
     max-width: 1000px;
     margin-top: 12px;
-    font-size: clamp(2rem, 4.7vw, 4.3rem);
     line-height: 1.28;
-    overflow-wrap: anywhere;
+    white-space: nowrap;
+}
+
+.legal-hero .legal-title--privacy {
+    font-size: min(3rem, calc((100vw - 48px) / 10.5));
+}
+
+.legal-hero .legal-title--cookie {
+    font-size: min(2.55rem, calc((100vw - 48px) / 18.5));
+}
+
+.legal-hero .legal-title--notice {
+    font-size: min(2.15rem, calc((100vw - 48px) / 23.5));
+    letter-spacing: -0.03em;
 }
 
 .legal-document {
@@ -801,7 +813,6 @@ main {
     }
 
     .legal-hero .mission-jp {
-        font-size: clamp(1.75rem, 8.5vw, 2.35rem);
         word-break: normal;
         line-break: strict;
     }
